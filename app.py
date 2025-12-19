@@ -11,51 +11,70 @@ def extract_text_from_pdf(uploaded_file):
             text += page.extract_text() or ""
         return text
     except Exception as e:
-        st.error(f"שגיאה בקריאת הקובץ: {e}")
+        st.error(f"Error reading PDF: {e}")
         return None
 
 
-# הגדרת עיצוב הדף
+# Page Configuration
 st.set_page_config(page_title="AI Career Coach", page_icon="💼", layout="wide")
 
+# --- Custom CSS (Only for centering the title) ---
+st.markdown("""
+<style>
+    /* Center the main title */
+    h1 {
+        text-align: center;
+        color: #2e86c1;
+    }
+
+    /* Hide the Streamlit deploy button/footer for a cleaner look */
+    header {visibility: hidden;}
+    footer {visibility: hidden;}
+</style>
+""", unsafe_allow_html=True)
+# --------------------------------------------------
+
 st.title("💼 AI Career Coach (Fast Mode ⚡)")
-st.write("מערכת מהירה לניתוח והתאמת קורות חיים למשרה.")
-
-col1, col2 = st.columns(2)
-
-with col1:
-    st.subheader("📄 קורות החיים שלך (PDF)")
-    uploaded_file = st.file_uploader("גרור לכאן את קובץ ה-PDF", type="pdf")
-
-    cv_text = ""
-    if uploaded_file is not None:
-        with st.spinner("קורא את הקובץ..."):
-            cv_text = extract_text_from_pdf(uploaded_file)
-            if cv_text:
-                st.success("הקובץ נקרא בהצלחה! ✅")
-                with st.expander("הצג טקסט שחולץ"):
-                    st.text(cv_text)
-
-with col2:
-    st.subheader("🎯 תיאור המשרה")
-    job_text = st.text_area("הדבק כאן את דרישות המשרה", height=300)
+st.write("<h5 style='text-align: center;'>Upload your CV, add a Job Description, and get instant feedback.</h5>",
+         unsafe_allow_html=True)
 
 st.divider()
 
-if st.button("נתח התאמה למשרה 🚀", type="primary", use_container_width=True):
+# Layout: Left column for CV, Right column for Job Description
+col1, col2 = st.columns(2)
+
+with col1:
+    st.subheader("📄 Your CV (PDF)")
+    uploaded_file = st.file_uploader("Drag & Drop your PDF here", type="pdf")
+
+    cv_text = ""
+    if uploaded_file is not None:
+        with st.spinner("Reading file..."):
+            cv_text = extract_text_from_pdf(uploaded_file)
+            if cv_text:
+                st.success("CV uploaded successfully! ✅")
+
+with col2:
+    st.subheader("🎯 Job Description")
+    job_text = st.text_area("Paste the JD here (LinkedIn / Glassdoor)", height=300)
+
+st.divider()
+
+# Action Button
+if st.button("Analyze Match 🚀", type="primary", use_container_width=True):
 
     if not cv_text or not job_text:
-        st.warning("חסר מידע! נא להעלות קובץ PDF ולהדביק את תיאור המשרה.")
+        st.warning("⚠️ Please upload a CV and paste a Job Description first.")
     else:
-        st.subheader("תוצאות הניתוח:")
-        # יצירת קופסה ריקה שתתמלא לאט לאט
+        st.subheader("💡 Analysis Results")
         result_container = st.empty()
         full_response = ""
 
         try:
+            # Strict prompt for structured English output
             prompt = f"""
-            Act as an expert technical recruiter.
-            Compare the CV to the Job Description.
+            Act as an expert Senior Technical Recruiter.
+            Analyze the match between the candidate's CV and the Job Description.
 
             CV Content:
             {cv_text}
@@ -63,30 +82,28 @@ if st.button("נתח התאמה למשרה 🚀", type="primary", use_container_
             Job Description:
             {job_text}
 
-            Provide a response in Hebrew (עברית):
-            1. Match Score (0-100).
-            2. Missing Skills (List 3-5).
-            3. Improvement Tips.
+            Provide a strictly structured response:
+            1. **Match Score**: (0-100%).
+            2. **Key Missing Skills**: (List 3-5 critical skills missing from the CV).
+            3. **Improvement Tips**: (Actionable advice to tailor the CV for this specific role).
+            4. **Final Verdict**: (One sentence summary: Strong Match / Potential Match / Low Match).
+
+            Keep the tone professional and direct.
             """
 
-            # שינוי 1: שימוש במודל gemma:2b המהיר יותר
-            # שינוי 2: הוספת stream=True כדי לקבל תשובה בחלקים
             stream = ollama.chat(
                 model='gemma:2b',
                 messages=[{'role': 'user', 'content': prompt}],
                 stream=True
             )
 
-            # לולאה שמדפיסה את המילים בזמן אמת
             for chunk in stream:
                 token = chunk['message']['content']
                 full_response += token
-                # עדכון המסך בכל פעם שמגיעה מילה חדשה
                 result_container.markdown(full_response + "▌")
 
-            # הדפסה סופית בלי הסמן המהבהב
+            # Final update without cursor
             result_container.markdown(full_response)
 
         except Exception as e:
-            st.error(f"הייתה בעיה: {e}")
-            st.info("אם המודל gemma:2b לא נמצא, הרץ בטרמינל: ollama run gemma:2b")
+            st.error(f"AI Error: {e}")
