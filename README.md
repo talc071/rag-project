@@ -1,22 +1,67 @@
+# 💼 AI Career Coach (Local RAG)
 
-# 🤖 RAG Project: Intelligent Document Querying
-🤖 Chat with your PDF files: An intelligent QA assistant built with React, Python, and Vector Database integration.
+**A privacy-focused AI application that helps job seekers tailor their CVs using Local LLMs.**
 
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red)
+![Ollama](https://img.shields.io/badge/AI-Ollama%20(Gemma:2b)-orange)
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Status](https://img.shields.io/badge/Status-Active-success)
+## 📖 Overview
+Finding the perfect job match is hard. This application acts as a personal "Technical Recruiter" running locally on your machine. 
+It takes a candidate's CV (PDF) and a Job Description, analyzes the gap, and provides actionable feedback—**without sending any personal data to the cloud.**
 
-## 📌 Overview
-This project is a Retrieval-Augmented Generation (RAG) system designed to allow users to "chat" with their own data. By leveraging **[OpenAI / Llama / Other LLM]** and **[Pinecone / ChromaDB / FAISS]**, the system processes PDF documents and provides accurate, context-aware answers based on the content.
+## ✨ Features
+* **📄 PDF Parsing:** Extracts text automatically from uploaded CVs using `pypdf`.
+* **🤖 Local AI Power:** Uses **Ollama** running **Gemma 2B** (Google's lightweight model) for fast, offline inference.
+* **⚡ Real-Time Streaming:** Simulates a chat experience with token-by-token streaming.
+* **🔒 100% Privacy:** No API keys required, no data leaves your local network.
 
-## 🚀 Key Features
-* **Document Ingestion:** Automatically parses and splits PDF files into chunks.
-* **Vector Search:** Uses embeddings to find the most relevant context for each query.
-* **Context-Aware Answers:** Generates human-like responses based *only* on the provided documents (reducing hallucinations).
-* **Tech Stack:** Python, LangChain, [Vector DB Name], [LLM Name].
+## 🛠️ Tech Stack
+* **Language:** Python 3.12
+* **UI Framework:** Streamlit
+* **LLM Runner:** Ollama
+* **Model:** Gemma:2b (Optimized for speed on CPU)
+* **Libraries:** `streamlit`, `ollama`, `pypdf`
 
-## 🛠️ Installation & Setup
+## 🚀 How to Run Locally
 
-1. **Clone the repo**
-   ```bash
-   git clone [https://github.com/talc071/rag-project.git](https://github.com/talc071/rag-project.git)
+### Prerequisites
+1.  Install [Python 3.12+](https://www.python.org/).
+2.  Install [Ollama](https://ollama.com/) and pull the model:
+    ```bash
+    ollama run gemma:2b
+    ```
+
+### Installation
+1.  **Clone the repository:**
+    ```bash
+    git clone [https://github.com/your-username/rag-project.git](https://github.com/your-username/rag-project.git)
+    cd rag-project
+    ```
+
+2.  **Create a Virtual Environment:**
+    ```bash
+    python -m venv venv
+    # Windows:
+    .\venv\Scripts\activate
+    # Mac/Linux:
+    source venv/bin/activate
+    ```
+
+3.  **Install Dependencies:**
+    ```bash
+    pip install streamlit ollama pypdf
+    ```
+
+4.  **Run the App:**
+    ```bash
+    streamlit run app.py
+    ```
+
+## 📸 Future Improvements
+* Add support for DOCX files.
+* Implement "Resume Rewrite" mode where the AI suggests a new phrasing.
+* Save analysis history to a local database.
+
+---
+*Created by Tal Cohen*
