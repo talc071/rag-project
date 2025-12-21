@@ -34,7 +34,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 # --------------------------------------------------
 
-st.title("💼 AI Career Coach (Fast Mode ⚡)")
+st.title("💼 AI Career Coach")
 st.write("<h5 style='text-align: center;'>Upload your CV, add a Job Description, and get instant feedback.</h5>",
          unsafe_allow_html=True)
 

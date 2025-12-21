@@ -6,6 +6,12 @@
 ![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-red)
 ![Ollama](https://img.shields.io/badge/AI-Ollama%20(Gemma:2b)-orange)
 
+<br>
+
+![App Demo](images/demo.png)  
+
+<br>
+
 ## 📖 Overview
 Finding the perfect job match is hard. This application acts as a personal "Technical Recruiter" running locally on your machine. 
 It takes a candidate's CV (PDF) and a Job Description, analyzes the gap, and provides actionable feedback—**without sending any personal data to the cloud.**
