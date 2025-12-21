@@ -8,7 +8,7 @@
 
 <br>
 
-![App Dashboard](assets/app-dashboard-input.png)
+![App Dashboard](images/app-dashboard-input.png)
 
 <br>
 
@@ -19,7 +19,7 @@ It takes a candidate's CV (PDF) and a Job Description, analyzes the gap, and pro
 ## 📸 See it in Action
 Here is an example of the analysis output providing a match score and improvement tips:
 
-![Analysis Results](assets/analysis-results-demo.png)
+![Analysis Results](images/analysis-results-demo.png)
 
 ## ✨ Features
 * **📄 PDF Parsing:** Extracts text automatically from uploaded CVs using `pypdf`.
